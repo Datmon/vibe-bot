@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<robot name="two_servo_robot">
+
+  <link name="world"/>
+
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.03" rpy="1.5708 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://two_servo_robot/meshes/body.stl"
+              scale="0.01 0.01 0.01"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <link name="left_leg">
+    <visual>
+      <geometry>
+        <mesh filename="package://two_servo_robot/meshes/left_leg.stl"
+              scale="0.01 0.01 0.01"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <link name="right_leg">
+    <visual>
+      <geometry>
+        <mesh filename="package://two_servo_robot/meshes/right_leg.stl"
+              scale="0.01 0.01 0.01"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <link name="bottom_cover">
+    <visual>
+      <geometry>
+        <mesh filename="package://two_servo_robot/meshes/bottom_cover.stl"
+              scale="0.01 0.01 0.01"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="left_hip_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="left_leg"/>
+    <origin xyz="0 0 -0.22" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="right_hip_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="right_leg"/>
+    <origin xyz="0 0 -0.98" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="bottom_cover_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="bottom_cover"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+</robot>
